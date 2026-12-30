@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Infrastructure layer: EF Core DbContext, entity configurations, migrations,
+    and repository implementations. This is the only layer that knows about EF Core.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <!-- Compile assets needed here for the design-time DbContext factory; not flowed onward. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ShippingErp.Domain\ShippingErp.Domain.csproj" />
+    <ProjectReference Include="..\ShippingErp.Application\ShippingErp.Application.csproj" />
+  </ItemGroup>
+
+</Project>

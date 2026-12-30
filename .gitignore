@@ -1,0 +1,28 @@
+## .NET / build output
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+## Rider / Resharper
+_ReSharper*/
+*.DotSettings.user
+
+## Test results
+[Tt]est[Rr]esults/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+
+## Environment / secrets
+*.env
+appsettings.*.local.json
+
+## OS
+.DS_Store
+Thumbs.db

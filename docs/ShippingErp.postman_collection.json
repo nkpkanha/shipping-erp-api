@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "Shipping ERP - Shipment Management API",
+    "description": "Sample requests for the Shipment Management API take-home solution.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5080" }
+  ],
+  "item": [
+    {
+      "name": "Create shipment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/shipments", "host": ["{{baseUrl}}"], "path": ["api", "shipments"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Acme Imports\",\n  \"origin\": \"Shanghai\",\n  \"destination\": \"Rotterdam\",\n  \"mode\": \"Sea\",\n  \"estimatedRevenue\": 42000,\n  \"estimatedCost\": 31000,\n  \"branchId\": 1,\n  \"assignedEmployeeId\": 101,\n  \"expectedDepartureDate\": \"2026-02-01\",\n  \"expectedArrivalDate\": \"2026-03-05\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create shipment - invalid dates (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/shipments", "host": ["{{baseUrl}}"], "path": ["api", "shipments"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Bad Dates\",\n  \"origin\": \"Dubai\",\n  \"destination\": \"Mumbai\",\n  \"mode\": \"Air\",\n  \"estimatedRevenue\": 1000,\n  \"estimatedCost\": 500,\n  \"branchId\": 1,\n  \"assignedEmployeeId\": 101,\n  \"expectedDepartureDate\": \"2026-03-10\",\n  \"expectedArrivalDate\": \"2026-03-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get shipment by id",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/shipments/1?includeHistory=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "shipments", "1"],
+          "query": [{ "key": "includeHistory", "value": "true" }]
+        }
+      }
+    },
+    {
+      "name": "Search shipments",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/shipments?status=InTransit&mode=Sea&page=1&pageSize=10&sortBy=expectedArrivalDate&sortDescending=false",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "shipments"],
+          "query": [
+            { "key": "status", "value": "InTransit" },
+            { "key": "mode", "value": "Sea" },
+            { "key": "page", "value": "1" },
+            { "key": "pageSize", "value": "10" },
+            { "key": "sortBy", "value": "expectedArrivalDate" },
+            { "key": "sortDescending", "value": "false" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Change status (valid)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/shipments/1/status", "host": ["{{baseUrl}}"], "path": ["api", "shipments", "1", "status"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newStatus\": \"Booked\",\n  \"changedByEmployeeId\": 101,\n  \"remarks\": \"Confirmed by customer\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Change status - invalid transition (409)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/shipments/1/status", "host": ["{{baseUrl}}"], "path": ["api", "shipments", "1", "status"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"newStatus\": \"Delivered\",\n  \"changedByEmployeeId\": 101\n}"
+        }
+      }
+    },
+    {
+      "name": "Status history",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/shipments/1/history", "host": ["{{baseUrl}}"], "path": ["api", "shipments", "1", "history"] }
+      }
+    },
+    {
+      "name": "Management summary",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/shipments/summary", "host": ["{{baseUrl}}"], "path": ["api", "shipments", "summary"] }
+      }
+    }
+  ]
+}

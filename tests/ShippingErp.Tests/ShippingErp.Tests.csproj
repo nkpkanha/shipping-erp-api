@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="FluentAssertions" />
+    <!-- In-memory EF Core provider so tests run without a SQL Server instance. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <!-- WebApplicationFactory for end-to-end API tests. -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ShippingErp.Domain\ShippingErp.Domain.csproj" />
+    <ProjectReference Include="..\..\src\ShippingErp.Application\ShippingErp.Application.csproj" />
+    <ProjectReference Include="..\..\src\ShippingErp.Infrastructure\ShippingErp.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\ShippingErp.Api\ShippingErp.Api.csproj" />
+  </ItemGroup>
+
+</Project>

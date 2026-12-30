@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Application layer: DTOs, validators, service interfaces + implementations,
+    and repository ABSTRACTIONS. Deliberately has no EF Core dependency so that
+    business logic stays persistence-ignorant.
+  -->
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <!-- Provides AddValidatorsFromAssemblyContaining used by AddApplication(). -->
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ShippingErp.Domain\ShippingErp.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

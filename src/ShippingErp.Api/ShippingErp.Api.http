@@ -1,0 +1,69 @@
+@ShippingErp.Api_HostAddress = http://localhost:5080
+
+### Create a shipment (server generates the shipment number)
+POST {{ShippingErp.Api_HostAddress}}/api/shipments
+Content-Type: application/json
+
+{
+  "customerName": "Acme Imports",
+  "origin": "Shanghai",
+  "destination": "Rotterdam",
+  "mode": "Sea",
+  "estimatedRevenue": 42000,
+  "estimatedCost": 31000,
+  "branchId": 1,
+  "assignedEmployeeId": 101,
+  "expectedDepartureDate": "2026-02-01",
+  "expectedArrivalDate": "2026-03-05"
+}
+
+### Create a shipment with invalid dates (expect 400)
+POST {{ShippingErp.Api_HostAddress}}/api/shipments
+Content-Type: application/json
+
+{
+  "customerName": "Bad Dates Co",
+  "origin": "Dubai",
+  "destination": "Mumbai",
+  "mode": "Air",
+  "estimatedRevenue": 1000,
+  "estimatedCost": 500,
+  "branchId": 1,
+  "assignedEmployeeId": 101,
+  "expectedDepartureDate": "2026-03-10",
+  "expectedArrivalDate": "2026-03-01"
+}
+
+### Get a shipment by id (include status history)
+GET {{ShippingErp.Api_HostAddress}}/api/shipments/1?includeHistory=true
+
+### Search shipments (filter + sort + page)
+GET {{ShippingErp.Api_HostAddress}}/api/shipments?status=InTransit&mode=Sea&page=1&pageSize=10&sortBy=expectedArrivalDate&sortDescending=false
+
+### Search by customer and branch
+GET {{ShippingErp.Api_HostAddress}}/api/shipments?customer=Acme&branchId=1
+
+### Change shipment status (valid transition Draft -> Booked)
+PUT {{ShippingErp.Api_HostAddress}}/api/shipments/1/status
+Content-Type: application/json
+
+{
+  "newStatus": "Booked",
+  "changedByEmployeeId": 101,
+  "remarks": "Confirmed by customer"
+}
+
+### Change shipment status (invalid transition, expect 409)
+PUT {{ShippingErp.Api_HostAddress}}/api/shipments/1/status
+Content-Type: application/json
+
+{
+  "newStatus": "Delivered",
+  "changedByEmployeeId": 101
+}
+
+### Status history
+GET {{ShippingErp.Api_HostAddress}}/api/shipments/1/history
+
+### Management summary
+GET {{ShippingErp.Api_HostAddress}}/api/shipments/summary
